@@ -7,19 +7,6 @@ let currentCategoryFilter = 'all';
 let currentLang = localStorage.getItem('ghma_lang') || 'ar';
 let pendingWaText = '';
 
-let pcBuilderState = {
-  currentStep: 1,
-  selectedCpu: null,
-  selectedGpu: null,
-  selectedMb: null,
-  selectedRam: null,
-  selectedStorage: null,
-  selectedPsu: null,
-  selectedCase: null,
-  selectedMouse: null,
-  selectedHeadset: null
-};
-
 // Translation Dictionaries (AR / FR / EN)
 const i18n = {
   ar: {
@@ -121,25 +108,11 @@ function switchLanguage(lang) {
   applyFilters();
 }
 
-// Helper to check active admin auth status
-function getAdminAuthStatus() {
-  if (typeof isAuthAdmin === 'function') {
-    return isAuthAdmin();
-  }
-  return false;
-}
-
 // Initialize Application
 document.addEventListener('DOMContentLoaded', () => {
-  // Clear any legacy admin auth in localStorage so admin login is never saved permanently
-  localStorage.removeItem('ghma_admin_auth');
-  localStorage.removeItem('ghma_admin_email');
-
   fetchProducts();
   updateCartBadge();
   checkAdminSession();
-  checkFirstTimeCustomer();
-  checkAndShowNouveauArrivageOnVisit();
 
   // Drag and drop events setup for upload
   const dropzone = document.getElementById('dropzone');
@@ -161,314 +134,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Customer Account Functions
-function getSavedCustomerAccount() {
-  try {
-    const data = localStorage.getItem('ghma_customer_account');
-    return data ? JSON.parse(data) : null;
-  } catch (e) {
-    return null;
-  }
-}
-
-function checkFirstTimeCustomer() {
-  const cust = getSavedCustomerAccount();
-  if (!cust) {
-    // Show modal automatically for first-time visitor
-    setTimeout(() => {
-      openCustomerModal(true);
-    }, 600);
-  } else {
-    updateCustomerHeaderBtn(cust);
-  }
-}
-
-function updateCustomerHeaderBtn(cust) {
-  const label = document.getElementById('cust-btn-label');
-  if (label) {
-    if (cust && cust.username) {
-      label.innerText = `👤 ${cust.username}`;
-    } else {
-      label.innerText = 'حسابي';
-    }
-  }
-}
-
-function openCustomerModal(isFirstTime = false) {
-  const modal = document.getElementById('customer-account-modal');
-  if (!modal) return;
-
-  const cust = getSavedCustomerAccount();
-  const usernameInput = document.getElementById('cust-username');
-  const phoneInput = document.getElementById('cust-phone');
-  const passInput = document.getElementById('cust-password');
-  const logoutBtn = document.getElementById('btn-logout-cust');
-  const statusMsg = document.getElementById('cust-status-msg');
-
-  if (statusMsg) statusMsg.style.display = 'none';
-
-  if (cust) {
-    if (usernameInput) usernameInput.value = cust.username || '';
-    if (phoneInput) phoneInput.value = cust.phone || '';
-    if (passInput) passInput.value = cust.password || '';
-    if (logoutBtn) logoutBtn.style.display = 'block';
-  } else {
-    if (usernameInput) usernameInput.value = '';
-    if (phoneInput) phoneInput.value = '';
-    if (passInput) passInput.value = '';
-    if (logoutBtn) logoutBtn.style.display = 'none';
-  }
-
-  modal.classList.add('active');
-}
-
-function closeCustomerModal() {
-  const modal = document.getElementById('customer-account-modal');
-  if (modal) modal.classList.remove('active');
-}
-
-function saveCustomerAccount(e) {
-  if (e) e.preventDefault();
-  const username = document.getElementById('cust-username')?.value.trim();
-  const phone = document.getElementById('cust-phone')?.value.trim();
-  const password = document.getElementById('cust-password')?.value.trim();
-  const statusMsg = document.getElementById('cust-status-msg');
-
-  if (!username || !phone || !password) {
-    if (statusMsg) {
-      statusMsg.style.display = 'block';
-      statusMsg.style.background = 'rgba(239, 68, 68, 0.15)';
-      statusMsg.style.color = '#f87171';
-      statusMsg.innerText = '⚠️ يرجى ملء جميع الحقول (اسم المستخدم، الهاتف، كلمة السر)';
-    }
-    return;
-  }
-
-  const customerData = { username, phone, password, savedAt: new Date().toISOString() };
-  localStorage.setItem('ghma_customer_account', JSON.stringify(customerData));
-  
-  updateCustomerHeaderBtn(customerData);
-
-  if (statusMsg) {
-    statusMsg.style.display = 'block';
-    statusMsg.style.background = 'rgba(34, 197, 94, 0.15)';
-    statusMsg.style.color = '#4ade80';
-    statusMsg.innerText = '✅ تم حفظ معلومات حسابك بنجاح!';
-  }
-
-  setTimeout(() => {
-    closeCustomerModal();
-  }, 900);
-}
-
-function logoutCustomerAccount() {
-  localStorage.removeItem('ghma_customer_account');
-  updateCustomerHeaderBtn(null);
-  const usernameInput = document.getElementById('cust-username');
-  const phoneInput = document.getElementById('cust-phone');
-  const passInput = document.getElementById('cust-password');
-  if (usernameInput) usernameInput.value = '';
-  if (phoneInput) phoneInput.value = '';
-  if (passInput) passInput.value = '';
-  
-  const statusMsg = document.getElementById('cust-status-msg');
-  if (statusMsg) {
-    statusMsg.style.display = 'block';
-    statusMsg.style.background = 'rgba(239, 68, 68, 0.15)';
-    statusMsg.style.color = '#f87171';
-    statusMsg.innerText = 'تم مسح البيانات بنجاح.';
-  }
-  setTimeout(() => {
-    closeCustomerModal();
-  }, 800);
-}
-
-// -------------------------------------------------------------
-// NOUVEAU ARRIVAGE FEATURE POPUP ENGINE
-// -------------------------------------------------------------
-
-let currentNouveauProductId = null;
-
-function getNouveauArrivageSettings() {
-  try {
-    const data = localStorage.getItem('ghma_nouveau_arrivage');
-    if (data) return JSON.parse(data);
-  } catch (e) {}
-  
-  const defaultProd = (globalProducts && globalProducts.length > 0) ? globalProducts[0] : null;
-  return {
-    active: true,
-    productId: defaultProd ? defaultProd.id : null,
-    title: '🔥 NOUVEAU ARRIVAGE - وصل حديثاً للمتجر!'
-  };
-}
-
-async function fetchNouveauArrivageSettings() {
-  if (window.FirebaseDB && typeof window.FirebaseDB.getNouveauSettings === 'function') {
-    try {
-      const data = await window.FirebaseDB.getNouveauSettings();
-      if (data && data.productId) {
-        localStorage.setItem('ghma_nouveau_arrivage', JSON.stringify(data));
-        return data;
-      }
-    } catch (e) {
-      console.warn('Error fetching nouveau settings from Firebase:', e);
-    }
-  }
-  return getNouveauArrivageSettings();
-}
-
-async function checkAndShowNouveauArrivageOnVisit() {
-  setTimeout(async () => {
-    const settings = await fetchNouveauArrivageSettings();
-    if (settings && settings.active !== false && settings.productId) {
-      openNouveauArrivageModal();
-    }
-  }, 1000);
-}
-
-function openNouveauArrivageModal(isForcePreview = false) {
-  const settings = getNouveauArrivageSettings();
-  const modal = document.getElementById('nouveau-arrivage-modal');
-  const body = document.getElementById('nouveau-modal-body');
-  const titleDisplay = document.getElementById('nouveau-modal-title-display');
-
-  if (!modal || !body) return;
-
-  const targetProdId = isForcePreview ? (document.getElementById('nouveau-product-select')?.value || settings.productId) : settings.productId;
-  const prod = globalProducts.find(p => p.id === targetProdId) || globalProducts[0];
-
-  if (!prod) return;
-
-  currentNouveauProductId = prod.id;
-
-  const titleText = isForcePreview ? (document.getElementById('nouveau-custom-title')?.value || settings.title) : (settings.title || '🔥 NOUVEAU ARRIVAGE - وصل حديثاً!');
-
-  if (titleDisplay) {
-    titleDisplay.innerHTML = `<i class="fa-solid fa-fire" style="color: #10b981;"></i> <span>${titleText}</span>`;
-  }
-
-  const mainImg = prod.images && prod.images.length > 0 ? prod.images[0] : 'assets/logo.jpg';
-
-  let specsHtml = '';
-  if (prod.specs && typeof prod.specs === 'object') {
-    specsHtml = Object.entries(prod.specs).slice(0, 4).map(([k, v]) => `
-      <span class="spec-chip">${k}: ${v}</span>
-    `).join('');
-  }
-
-  body.innerHTML = `
-    <div style="text-align: center; margin-bottom: 14px;">
-      <span style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 4px 14px; border-radius: 20px; letter-spacing: 0.5px;">
-        ✨ EXCLUSIVE NEW ARRIVAL
-      </span>
-    </div>
-
-    <div style="background: #000; border-radius: var(--radius-md); padding: 16px; display: flex; align-items: center; justify-content: center; height: 210px; margin-bottom: 16px; border: 1px solid var(--border-color); position: relative;">
-      <img src="${mainImg}" style="max-height: 100%; max-width: 100%; object-fit: contain;">
-      ${prod.discount ? `<span class="badge-tag badge-discount" style="position: absolute; top: 12px; left: 12px; font-size: 0.85rem; padding: 4px 10px;">-${prod.discount}% OFF</span>` : ''}
-    </div>
-
-    <div style="text-align: center;">
-      <span class="product-category-brand" style="font-size: 0.85rem;">${prod.brand || ''} • ${prod.category || ''}</span>
-      <h3 style="font-size: 1.25rem; font-weight: 900; color: var(--text-main); margin: 6px 0 10px 0;">${prod.name}</h3>
-
-      <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px;">
-        <span style="font-size: 1.6rem; font-weight: 900; color: #10b981;">${prod.price.toLocaleString()} DH</span>
-        ${prod.oldPrice ? `<span style="font-size: 1rem; color: var(--text-dim); text-decoration: line-through;">${prod.oldPrice.toLocaleString()} DH</span>` : ''}
-      </div>
-
-      ${specsHtml ? `<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px;">${specsHtml}</div>` : ''}
-
-      <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; max-height: 60px; overflow: hidden;">${prod.description || ''}</p>
-    </div>
-  `;
-
-  modal.classList.add('active');
-}
-
-function closeNouveauArrivageModal() {
-  document.getElementById('nouveau-arrivage-modal')?.classList.remove('active');
-}
-
-function buyNouveauArrivageProduct() {
-  if (currentNouveauProductId) {
-    addToCart(currentNouveauProductId);
-    closeNouveauArrivageModal();
-  }
-}
-
-window.addEventListener('storage', (e) => {
-  if (e.key === 'ghma_nouveau_arrivage') {
-    const settings = getNouveauArrivageSettings();
-    if (settings && settings.active !== false && settings.productId) {
-      openNouveauArrivageModal();
-    } else {
-      closeNouveauArrivageModal();
-    }
-  }
-});
-
-window.addEventListener('ghma_nouveau_updated', (e) => {
-  const settings = e.detail || getNouveauArrivageSettings();
-  if (settings && settings.active !== false && settings.productId) {
-    openNouveauArrivageModal();
-  } else {
-    closeNouveauArrivageModal();
-  }
-});
-
-// Fetch Products from Firebase Realtime Database & Subscribe to Realtime Updates
+// Fetch Products from Backend API
 async function fetchProducts() {
-  if (window.FirebaseDB) {
-    // Set up live subscriber so any changes in Firebase RTDB update UI instantly
-    window.FirebaseDB.subscribeProducts((loadedProducts) => {
-      if (Array.isArray(loadedProducts) && loadedProducts.length > 0) {
-        globalProducts = loadedProducts;
-        try {
-          localStorage.setItem('ghma_products', JSON.stringify(globalProducts));
-        } catch (e) {}
-      }
-      applyFilters();
-      if (typeof renderAdminDashboard === 'function') {
-        renderAdminDashboard();
-      }
-      if (typeof populateNouveauArrivageAdminControls === 'function') {
-        populateNouveauArrivageAdminControls();
-      }
-    });
-
-    if (typeof window.FirebaseDB.subscribeNouveau === 'function') {
-      window.FirebaseDB.subscribeNouveau((settings) => {
-        if (settings && settings.productId) {
-          localStorage.setItem('ghma_nouveau_arrivage', JSON.stringify(settings));
-        }
-      });
+  try {
+    const res = await fetch('/api/products');
+    if (res.ok) {
+      globalProducts = await res.json();
+    } else {
+      throw new Error('API request failed');
     }
-
-    // Direct initial fetch
-    let loadedProducts = await window.FirebaseDB.getProducts();
-    if (Array.isArray(loadedProducts) && loadedProducts.length > 0) {
-      globalProducts = loadedProducts;
-    }
-  } else {
-    const savedLocal = localStorage.getItem('ghma_products');
-    if (savedLocal) {
-      try {
-        const parsedLocal = JSON.parse(savedLocal);
-        if (Array.isArray(parsedLocal) && parsedLocal.length > 0) {
-          globalProducts = parsedLocal;
-        }
-      } catch (e) {}
-    }
+  } catch (err) {
+    console.warn('Backend API offline, loading default products list.');
   }
 
   applyFilters();
   if (typeof renderAdminDashboard === 'function') {
     renderAdminDashboard();
-  }
-  if (typeof populateNouveauArrivageAdminControls === 'function') {
-    populateNouveauArrivageAdminControls();
   }
 }
 
@@ -488,7 +169,7 @@ function renderProducts(productsToRender) {
     return;
   }
 
-  const isAdmin = getAdminAuthStatus();
+  const isAdmin = localStorage.getItem('ghma_admin_auth') === 'true';
 
   grid.innerHTML = productsToRender.map(p => {
     const mainImg = p.images && p.images.length > 0 ? p.images[0] : 'assets/logo.jpg';
@@ -552,20 +233,18 @@ function renderProducts(productsToRender) {
             </div>
           </div>
 
-          <!-- Admin Quick Edit Buttons (Edit, Copy, Delete) - Visible ONLY to Admin -->
-          ${isAdmin ? `
-            <div style="display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
-              <button class="btn btn-outline" style="flex: 1; padding: 6px; font-size: 0.8rem;" onclick="openProductModal('${p.id}')">
-                ✏️ Edit
-              </button>
-              <button class="btn btn-outline" style="padding: 6px 10px; font-size: 0.8rem;" onclick="duplicateProduct('${p.id}')">
-                📦 Copy
-              </button>
-              <button class="btn btn-danger" style="padding: 6px 10px; font-size: 0.8rem;" onclick="promptDeleteProduct('${p.id}')">
-                🗑️ Delete
-              </button>
-            </div>
-          ` : ''}
+          <!-- Product Quick Action Buttons (Edit, Copy, Delete) -->
+          <div style="display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
+            <button class="btn btn-outline" style="flex: 1; padding: 6px; font-size: 0.8rem;" onclick="openProductModal('${p.id}')">
+              ✏️ Edit
+            </button>
+            <button class="btn btn-outline" style="padding: 6px 10px; font-size: 0.8rem;" onclick="duplicateProduct('${p.id}')">
+              📦 Copy
+            </button>
+            <button class="btn btn-danger" style="padding: 6px 10px; font-size: 0.8rem;" onclick="promptDeleteProduct('${p.id}')">
+              🗑️ Delete
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -758,12 +437,6 @@ function sendCartToWhatsApp() {
   if (cart.length === 0) return;
   let total = 0;
   let text = `🎮 *طلب جديد من متجر Gaming Hub MA*\n\n`;
-
-  const cust = getSavedCustomerAccount();
-  if (cust && (cust.username || cust.phone)) {
-    text += `👤 *معلومات الزبون (Customer):*\n- *اسم المستخدم:* ${cust.username || 'غـير مـحدد'}\n- *رقم الهاتف:* ${cust.phone || 'غـير مـحدد'}\n\n`;
-  }
-
   cart.forEach((item, i) => {
     const itemTotal = item.price * item.qty;
     total += itemTotal;
@@ -1162,12 +835,6 @@ function sendPcBuildToWhatsApp() {
 
   let total = 0;
   let text = `⚡ *تجميعة بيسي مخصصة من Gaming Hub MA*\n\n`;
-
-  const cust = getSavedCustomerAccount();
-  if (cust && (cust.username || cust.phone)) {
-    text += `👤 *معلومات الزبون (Customer):*\n- *اسم المستخدم:* ${cust.username || 'غـير مـحدد'}\n- *رقم الهاتف:* ${cust.phone || 'غـير مـحدد'}\n\n`;
-  }
-
   parts.forEach((p, i) => {
     total += p.item.price;
     text += `${i + 1}. *${p.label}:* ${p.item.name} (${p.item.price.toLocaleString()} DH)\n`;

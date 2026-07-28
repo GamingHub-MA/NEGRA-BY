@@ -1,177 +1,760 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAMING HUB MA - Premium Gaming Store & PC Builder Morocco</title>
-  <meta name="description" content="Morocco's premier destination for high-end gaming accessories, mechanical keyboards, gaming mice, headsets, components & custom PC builds. Fast 24-48h shipping & Cash on Delivery across Morocco.">
-  <link rel="shortcut icon" href="./PIC PRODUITS/favicon.ico" type="image/x-icon">
   
-  <!-- FontAwesome Icons -->
+  <title>Gaming Hub MA | Premium Gaming Store Morocco</title>
+  <meta name="description" content="Gaming Hub MA - Premium Gaming PCs, Laptops, Consoles and Gaming Accessories in Morocco.">
+  
+  <meta property="og:title" content="Gaming Hub MA">
+  <meta property="og:description" content="Premium Gaming Store in Morocco">
+  <meta property="og:image" content="/assets/logo.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Favicons with cache buster query -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="manifest" href="site.webmanifest?v=2">
+
+  <!-- Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
-<body>
+<body class="rtl">
 
-  <!-- Top Announcement Bar -->
-  <div class="announcement-bar">
-    <span>🚚 24-48h Fast Shipping Across Morocco | 💵 Cash on Delivery | 🛡️ Official Local Warranty</span>
-    <span>
-      💬 WhatsApp 1: <a href="https://wa.me/34643744122" target="_blank">+34 643 744 122</a> | 
-      WhatsApp 2: <a href="https://wa.me/212693889253" target="_blank">+212 693 889 253</a>
-    </span>
-  </div>
+  <!-- Top Contact & Language Bar -->
+  <div class="top-bar">
+    <div class="top-bar-container">
+      <div class="top-contacts">
+        <!-- WhatsApp Morocco -->
+        <a href="https://wa.me/212693889253" target="_blank" class="top-contact-link" title="WhatsApp Morocco">
+          <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+          <span>🇲🇦 +212 693-889253</span>
+        </a>
 
-  <!-- Sticky Header Navigation -->
-  <header class="site-header">
-    <div class="header-container">
-      <a href="/" class="brand-logo" onclick="event.preventDefault(); window.router.navigate('/')">
-        <img src="./assets/logo.jpg" alt="GAMING HUB MA Logo" onerror="this.style.display='none'">
-        <span>GAMING <span class="highlight">HUB</span> MA</span>
-      </a>
+        <!-- WhatsApp Spain -->
+        <a href="https://wa.me/34643744122" target="_blank" class="top-contact-link" title="WhatsApp Spain / Int">
+          <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+          <span>🇪🇸 +34 643 744 122</span>
+        </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="main-nav">
-        <a href="/" class="nav-link" data-i18n="home" onclick="event.preventDefault(); window.router.navigate('/')">Home</a>
-        <a href="/shop" class="nav-link" data-i18n="shop" onclick="event.preventDefault(); window.router.navigate('/shop')">Shop</a>
-        <a href="/pc-builder" class="nav-link highlight-btn" data-i18n="pc_builder" onclick="event.preventDefault(); window.router.navigate('/pc-builder')">⚡ PC Builder</a>
-        <a href="/categories" class="nav-link" data-i18n="categories" onclick="event.preventDefault(); window.router.navigate('/categories')">Categories</a>
-        <a href="/bestsellers" class="nav-link" data-i18n="bestsellers" onclick="event.preventDefault(); window.router.navigate('/bestsellers')">Best Sellers</a>
-        <a href="/offers" class="nav-link" data-i18n="offers" onclick="event.preventDefault(); window.router.navigate('/offers')">Special Offers</a>
-        <a href="/about" class="nav-link" data-i18n="about" onclick="event.preventDefault(); window.router.navigate('/about')">About Us</a>
-        <a href="/contact" class="nav-link" data-i18n="contact" onclick="event.preventDefault(); window.router.navigate('/contact')">Contact</a>
-        <a href="/track-order" class="nav-link" data-i18n="track_order" onclick="event.preventDefault(); window.router.navigate('/track-order')">Track Order</a>
-      </nav>
+        <!-- Gmail -->
+        <a href="mailto:gaming.hub.ma@gmail.com" class="top-contact-link">
+          <i class="fa-solid fa-envelope" style="color: var(--primary);"></i>
+          <span>gaming.hub.ma@gmail.com</span>
+        </a>
 
-      <!-- Global Search Box with Clear Button -->
-      <div class="search-box">
-        <input type="text" class="search-input" id="globalSearchInput" placeholder="Search gaming products, brands, SKU..." onkeyup="window.handleSearchInputKey(event)">
-        <button class="search-clear-btn" id="searchClearBtn" onclick="window.clearGlobalSearch()">&times;</button>
-        <button class="search-btn" onclick="window.triggerSearch()"><i class="fas fa-search"></i></button>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/gaming_hub.ma" target="_blank" class="top-contact-link">
+          <i class="fa-brands fa-instagram" style="color: #e1306c;"></i>
+          <span>@gaming_hub.ma</span>
+        </a>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="header-actions">
-        <!-- Language Selector -->
-        <select class="lang-select" id="languageSelect" onchange="window.i18n.setLanguage(this.value)">
-          <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="ar">العربية</option>
-        </select>
+      <!-- Language Selector Switcher -->
+      <div class="lang-selector">
+        <button class="lang-btn active" id="lang-btn-ar" onclick="switchLanguage('ar')">العربية</button>
+        <button class="lang-btn" id="lang-btn-fr" onclick="switchLanguage('fr')">Français</button>
+        <button class="lang-btn" id="lang-btn-en" onclick="switchLanguage('en')">English</button>
+      </div>
+    </div>
+  </div>
 
-        <!-- Account / Login Button -->
-        <button class="action-icon-btn" id="accountBtn" title="Account" onclick="window.handleAccountClick()">
-          <i class="fas fa-user"></i>
+  <!-- Header / Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" id="nav-brand">
+        <img src="assets/logo.jpg" alt="Gaming Hub MA Logo" id="brand-logo-img">
+        <span class="brand-name">Gaming Hub MA</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#store-section" class="nav-link active" id="nav-home">الرئيسية</a></li>
+        <li><a href="#store-section" class="nav-link" id="nav-products">المنتجات</a></li>
+        <li><a href="javascript:void(0)" onclick="openPcBuilderModal()" class="nav-link" id="nav-builder">مُجمّع البيسي 🛠️</a></li>
+        <li><a href="#admin-section" class="nav-link admin-only-link" id="nav-admin" style="display: none;">لوحة الإدارة 👑</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Start Build Your PC CTA Button -->
+        <button onclick="openPcBuilderModal()" class="btn btn-accent" id="btn-start-build">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>ابدأ تجميع البيسي ⚡</span>
         </button>
 
-        <!-- Wishlist Icon with Counter -->
-        <button class="action-icon-btn" title="Wishlist" onclick="window.router.navigate('/wishlist')">
-          <i class="fas fa-heart"></i>
-          <span class="badge-counter" id="wishlistBadge">0</span>
+        <!-- Cart Button -->
+        <button class="btn btn-icon" id="btn-cart" onclick="toggleCartDrawer()">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="badge-count" id="cart-count">0</span>
         </button>
 
-        <!-- Shopping Cart Icon with Counter -->
-        <button class="action-icon-btn" title="Shopping Cart" onclick="window.router.navigate('/cart')">
-          <i class="fas fa-shopping-cart"></i>
-          <span class="badge-counter" id="cartBadge">0</span>
+        <!-- Admin Login / Account Button -->
+        <button class="btn btn-outline" id="btn-admin-login" onclick="openAdminLoginModal()">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="admin-btn-label">دخول الإدارة</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-fire"></i>
+        <span>Gaming Hub MA #1 Store in Morocco</span>
+      </div>
+      <h1 class="hero-title">مرحباً بكم في Gaming Hub MA</h1>
+      <p class="hero-subtitle">
+        المتجر المتخصص الأقوى بالمغرب لتجميعات بيسي الألعاب، كروت الشاشة، المعالجات، وإكسسوارات الجيمنج الاحترافية.
+      </p>
+
+      <div class="hero-cta-group">
+        <!-- Prominent Start Build Icon & Button -->
+        <button onclick="openPcBuilderModal()" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-cpu"></i>
+          <span>ابدأ تجميع البيسي الخاص بك الآن | Start Build Ur PC 🛠️</span>
         </button>
 
-        <!-- Mobile Hamburger Button -->
-        <button class="hamburger-btn" onclick="window.toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        <a href="#store-section" class="btn btn-outline">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>تصفح جميع المنتجات</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer Navigation -->
-  <div class="mobile-drawer" id="mobileDrawer" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:9999; padding:40px 20px;">
-    <button style="position:absolute; top:20px; right:20px; font-size:2rem; background:none; border:none; color:#fff;" onclick="window.toggleMobileMenu()">&times;</button>
-    <div style="display:flex; flex-direction:column; gap:20px; text-align:center; font-family:var(--font-heading); font-size:1.2rem;">
-      <a href="/" onclick="window.toggleMobileMenu(); window.router.navigate('/')">Home</a>
-      <a href="/shop" onclick="window.toggleMobileMenu(); window.router.navigate('/shop')">Shop Catalog</a>
-      <a href="/pc-builder" style="color:var(--primary-cyan);" onclick="window.toggleMobileMenu(); window.router.navigate('/pc-builder')">⚡ PC Builder Engine</a>
-      <a href="/categories" onclick="window.toggleMobileMenu(); window.router.navigate('/categories')">Categories</a>
-      <a href="/bestsellers" onclick="window.toggleMobileMenu(); window.router.navigate('/bestsellers')">Best Sellers</a>
-      <a href="/offers" onclick="window.toggleMobileMenu(); window.router.navigate('/offers')">Special Offers</a>
-      <a href="/track-order" onclick="window.toggleMobileMenu(); window.router.navigate('/track-order')">Track Order</a>
-      <a href="/account" onclick="window.toggleMobileMenu(); window.router.navigate('/account')">My Account</a>
+  <!-- Interactive Custom PC Builder Feature Banner Card -->
+  <section class="container" style="padding-top: 24px; padding-bottom: 0;">
+    <div class="pc-builder-section" style="background: linear-gradient(135deg, rgba(15, 22, 38, 0.95) 0%, rgba(121, 40, 202, 0.15) 100%);">
+      <div class="builder-header">
+        <div>
+          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">
+            <i class="fa-solid fa-microchip" style="margin-left: 8px;"></i>
+            مُجمّع البيسي التفاعلي الذكي (Custom PC Builder)
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 4px;">
+            اختر مكونات البيسي خطوة بخطوة (CPU, GPU, RAM, PSU, Case, Peripherals). الأداة تتحقق تلقائياً من توافق القطع 100% وتحسب استهلاك الطاقة والمجموع بالدرهم (DH) مع إمكانية إرسال التجميعة للواتساب مباشرة!
+          </p>
+        </div>
+
+        <button onclick="openPcBuilderModal()" class="btn btn-primary">
+          <i class="fa-solid fa-play"></i>
+          <span>Start Build Ur PC (ابدأ التجميع)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Store Section -->
+  <section class="container" id="store-section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="fa-solid fa-store" style="color: var(--primary);"></i>
+        كتالوج المنتجات
+      </h2>
+
+      <!-- Sorting Control -->
+      <select class="select-custom" id="sort-select" onchange="applyFilters()">
+        <option value="latest">الأحدث (Date Added)</option>
+        <option value="price-low">السعر: من الأقل للأعلى</option>
+        <option value="price-high">السعر: من الأعلى للأقل</option>
+        <option value="best-selling">الأكثر مبيعاً (Best Selling)</option>
+        <option value="name-asc">الاسم: أ - ي</option>
+      </select>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="store-search" placeholder="ابحث عن معالج، كارت شاشة، souris، clavier..." oninput="applyFilters()">
+      </div>
+
+      <div class="filter-selects">
+        <!-- Platform Filter -->
+        <select class="select-custom" id="filter-platform" onchange="applyFilters()">
+          <option value="all">جميع المنصات (All Platforms)</option>
+          <option value="PC">PC</option>
+          <option value="PlayStation">PlayStation</option>
+          <option value="Xbox">Xbox</option>
+          <option value="Universal">إكسسوارات عامة</option>
+        </select>
+
+        <!-- Brand Filter -->
+        <select class="select-custom" id="filter-brand" onchange="applyFilters()">
+          <option value="all">جميع البراندات (All Brands)</option>
+          <option value="Intel">Intel</option>
+          <option value="AMD">AMD</option>
+          <option value="NVIDIA">NVIDIA</option>
+          <option value="Logitech">Logitech</option>
+          <option value="Razer">Razer</option>
+          <option value="Corsair">Corsair</option>
+          <option value="MSI">MSI</option>
+          <option value="ASUS">ASUS</option>
+          <option value="NZXT">NZXT</option>
+          <option value="Samsung">Samsung</option>
+        </select>
+
+        <!-- Stock Status Filter -->
+        <select class="select-custom" id="filter-stock" onchange="applyFilters()">
+          <option value="all">حالة المخزون (الكل)</option>
+          <option value="In Stock">متوفر (In Stock 🟢)</option>
+          <option value="Low Stock">مخزون منخفض (Low Stock 🟡)</option>
+          <option value="Out of Stock">غير متوفر (Out of Stock 🔴)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="category-pills" id="category-pills">
+      <button class="pill active" onclick="setCategoryFilter('all', this)">الكل</button>
+      <button class="pill" onclick="setCategoryFilter('CPUs', this)">المعالجات (CPUs)</button>
+      <button class="pill" onclick="setCategoryFilter('GPUs', this)">كروت الشاشة (GPUs)</button>
+      <button class="pill" onclick="setCategoryFilter('Motherboards', this)">اللوحات الأم (Motherboards)</button>
+      <button class="pill" onclick="setCategoryFilter('RAM', this)">الرامات (RAM)</button>
+      <button class="pill" onclick="setCategoryFilter('Storage', this)">التخزين (SSD)</button>
+      <button class="pill" onclick="setCategoryFilter('Power Supplies', this)">الباور سبلاي (PSU)</button>
+      <button class="pill" onclick="setCategoryFilter('Cases', this)">الكيسات (Cases)</button>
+      <button class="pill" onclick="setCategoryFilter('Mice', this)">Souris (الفأرة)</button>
+      <button class="pill" onclick="setCategoryFilter('Headsets', this)">Casque (السماعات)</button>
+      <button class="pill" onclick="setCategoryFilter('Microphones', this)">Microphones</button>
+      <button class="pill" onclick="setCategoryFilter('Controllers', this)">Controllers & Wheels</button>
+      <button class="pill" onclick="setCategoryFilter('Gaming Chairs', this)">Chaises Gaming</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="products-grid">
+      <!-- Dynamically populated products -->
+    </div>
+  </section>
+
+  <!-- Admin Dashboard Section (Visible only when logged in as gaming.hub.ma@gmail.com) -->
+  <section class="container" id="admin-section" style="display: none; margin-top: 40px;">
+    <div style="background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: var(--radius-lg); padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" style="color: var(--primary);">
+            <i class="fa-solid fa-sliders"></i>
+            لوحة التحكم وإدارة المنتجات (Store Management Dashboard)
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+            مرحباً بالمسؤول <strong style="color: var(--primary);" id="admin-user-email">gaming.hub.ma@gmail.com</strong> | تحكم كامل فجميع المنتجات (تعديل، حذف، معاينة، نسخ، إضافة)
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <button onclick="openProductModal()" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>
+            <span>إضافة منتج جديد</span>
+          </button>
+          <button onclick="logoutAdmin()" class="btn btn-danger">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>تسجيل الخروج</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Controls -->
+      <div class="filter-bar" style="margin-top: 20px;">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="admin-search" placeholder="🔍 Search Products (اسم، براند، وسوم...)" oninput="renderAdminDashboard()">
+        </div>
+
+        <div class="filter-selects">
+          <select class="select-custom" id="admin-filter-category" onchange="renderAdminDashboard()">
+            <option value="all">📂 Category (الكل)</option>
+            <option value="CPUs">CPUs</option>
+            <option value="GPUs">GPUs</option>
+            <option value="Motherboards">Motherboards</option>
+            <option value="RAM">RAM</option>
+            <option value="Storage">Storage</option>
+            <option value="Power Supplies">Power Supplies</option>
+            <option value="Cases">Cases</option>
+            <option value="Mice">Mice (Souris)</option>
+            <option value="Headsets">Headsets (Casque)</option>
+            <option value="Microphones">Microphones</option>
+            <option value="Controllers">Controllers</option>
+            <option value="Gaming Chairs">Gaming Chairs</option>
+          </select>
+
+          <select class="select-custom" id="admin-filter-stock" onchange="renderAdminDashboard()">
+            <option value="all">📊 Stock Status (الكل)</option>
+            <option value="In Stock">🟢 In Stock</option>
+            <option value="Low Stock">🟡 Low Stock</option>
+            <option value="Out of Stock">🔴 Out of Stock</option>
+          </select>
+
+          <select class="select-custom" id="admin-sort" onchange="renderAdminDashboard()">
+            <option value="date">↕️ Date Added</option>
+            <option value="name">↕️ Name</option>
+            <option value="price">↕️ Price</option>
+            <option value="sales">↕️ Best Selling</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Management Table -->
+      <div class="dashboard-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>المنتج (Product)</th>
+              <th>التصنيف & البراند</th>
+              <th>السعر (DH)</th>
+              <th>حالة المخزون (Stock)</th>
+              <th>الخيارات والتحكم (Actions)</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-table-body">
+            <!-- Dynamically injected admin product rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive PC Builder Modal (مُجمّع البيسي الذكي) -->
+  <div class="modal-overlay" id="pc-builder-modal">
+    <div class="modal-container" style="max-width: 960px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--primary);">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          Interactive Custom PC Builder | مُجمّع البيسي الذكي
+        </h3>
+        <button class="modal-close" onclick="closePcBuilderModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step Wizard Bar -->
+        <div class="builder-steps-bar" id="builder-steps-bar">
+          <div class="step-item active" onclick="goBuilderStep(1)">
+            <span class="step-num">1</span>
+            <span>CPU</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(2)">
+            <span class="step-num">2</span>
+            <span>GPU</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(3)">
+            <span class="step-num">3</span>
+            <span>Motherboard</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(4)">
+            <span class="step-num">4</span>
+            <span>RAM</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(5)">
+            <span class="step-num">5</span>
+            <span>Storage</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(6)">
+            <span class="step-num">6</span>
+            <span>PSU</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(7)">
+            <span class="step-num">7</span>
+            <span>Case</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(8)">
+            <span class="step-num">8</span>
+            <span>Peripherals</span>
+          </div>
+          <div class="step-item" onclick="goBuilderStep(9)">
+            <span class="step-num">9</span>
+            <span>Summary 🎉</span>
+          </div>
+        </div>
+
+        <!-- Live Builder Compatibility Status & Wattage Meter -->
+        <div class="builder-live-status">
+          <div class="compat-status" id="builder-compat-badge">
+            <i class="fa-solid fa-circle-check compat-good"></i>
+            <span class="compat-good" id="builder-compat-text">التوافقية 100% متناغمة (Compatibility Check Pass)</span>
+          </div>
+
+          <div class="wattage-meter">
+            <span>الاستهلاك المقدر: <strong id="builder-wattage-text">0 Watt</strong></span>
+            <div class="wattage-bar">
+              <div class="wattage-fill" id="builder-wattage-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div style="font-size: 1.2rem; font-weight: 800; color: var(--primary);">
+            المجموع: <span id="builder-total-price">0</span> DH
+          </div>
+        </div>
+
+        <!-- Step Content View Container -->
+        <div id="builder-step-content">
+          <!-- Dynamically populated step items -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-builder-prev" onclick="prevBuilderStep()" style="display: none;">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>السابق (Previous)</span>
+        </button>
+        <button class="btn btn-primary" id="btn-builder-next" onclick="nextBuilderStep()">
+          <span>التالي (Next)</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <button class="btn btn-success" id="btn-builder-whatsapp" onclick="sendPcBuildToWhatsApp()" style="display: none;">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>إرسال التجميعة إلى WhatsApp 💬</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Main View Container -->
-  <main id="app">
-    <div class="loading-spinner" style="text-align:center; padding:100px; font-family:var(--font-heading); color:var(--primary-cyan);">
-      <i class="fas fa-circle-notch fa-spin fa-3x"></i>
-      <h3 style="margin-top:20px;">INITIALIZING GAMING HUB MA...</h3>
-    </div>
-  </main>
+  <!-- Product Edit / Create Modal -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="product-modal-title">
+          <i class="fa-solid fa-pen-to-square"></i>
+          تعديل المنتج (Edit Product)
+        </h3>
+        <button class="modal-close" onclick="closeProductModal()">&times;</button>
+      </div>
 
-  <!-- Toast Alerts Container -->
-  <div class="toast-container" id="toastContainer"></div>
+      <div class="modal-body">
+        <form id="product-form" onsubmit="saveProduct(event)">
+          <input type="hidden" id="edit-prod-id">
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>اسم المنتج (Product Title)*</label>
+              <input type="text" id="edit-prod-name" class="form-control" required placeholder="مثال: AMD Ryzen 7 7800X3D Processor">
+            </div>
+
+            <div class="form-group">
+              <label>السعر بالدرهم (Price DH)*</label>
+              <input type="number" id="edit-prod-price" class="form-control" required placeholder="4699">
+            </div>
+
+            <div class="form-group">
+              <label>السعر قبل التخفيض (Old Price DH)</label>
+              <input type="number" id="edit-prod-oldprice" class="form-control" placeholder="5200">
+            </div>
+
+            <div class="form-group">
+              <label>التصنيف (Category)*</label>
+              <select id="edit-prod-category" class="form-control" required>
+                <option value="CPUs">CPUs (المعالجات)</option>
+                <option value="GPUs">GPUs (كروت الشاشة)</option>
+                <option value="Motherboards">Motherboards (اللوحات الأم)</option>
+                <option value="RAM">RAM (الرامات)</option>
+                <option value="Storage">Storage (التخزين)</option>
+                <option value="Power Supplies">Power Supplies (الباور سبلاي)</option>
+                <option value="Cases">Cases (الكيسات)</option>
+                <option value="Mice">Mice (Souris)</option>
+                <option value="Headsets">Headsets (Casque)</option>
+                <option value="Microphones">Microphones</option>
+                <option value="Controllers">Controllers</option>
+                <option value="Gaming Chairs">Gaming Chairs</option>
+                <option value="Consoles">Consoles</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>البراند (Brand)*</label>
+              <input type="text" id="edit-prod-brand" class="form-control" required placeholder="مثال: Logitech / Intel / NVIDIA">
+            </div>
+
+            <div class="form-group">
+              <label>المنصة (Platform)*</label>
+              <select id="edit-prod-platform" class="form-control" required>
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Nintendo">Nintendo</option>
+                <option value="Universal">Universal</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>حالة المخزون (Stock Status)*</label>
+              <select id="edit-prod-stockstatus" class="form-control" required>
+                <option value="In Stock">In Stock 🟢</option>
+                <option value="Low Stock">Low Stock 🟡</option>
+                <option value="Out of Stock">Out of Stock 🔴</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>عدد القطع المتوفرة (Quantity)*</label>
+              <input type="number" id="edit-prod-stockqty" class="form-control" required value="10">
+            </div>
+
+            <div class="form-group">
+              <label>الوسوم (Tags - مفصولة بفواصل)</label>
+              <input type="text" id="edit-prod-tags" class="form-control" placeholder="CPU, AMD, AM5, Gaming">
+            </div>
+
+            <div class="form-group full-width">
+              <label>الوصف (Description)*</label>
+              <textarea id="edit-prod-description" class="form-control" required placeholder="ادخل تفاصيل ووصف المنتج بالكامل..."></textarea>
+            </div>
+
+            <!-- Drag & Drop Professional Image Upload Section -->
+            <div class="form-group full-width">
+              <label>رفع وإدارة الصور (Images - Drag & Drop, Main Image Selection, Reordering)*</label>
+              
+              <div class="dropzone" id="dropzone" onclick="triggerFileInput()">
+                <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                <p style="font-weight: 700;">اسحب الصور هنا أو اضغط للرفع</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">(يمكنك إضافة صور متعددة، تغيير ترتيبها، وتحديد الصورة الرئيسية)</p>
+                <input type="file" id="file-input" multiple accept="image/*" style="display: none;" onchange="handleFilesSelected(event)">
+              </div>
+
+              <!-- Upload Image URL Input Fallback -->
+              <div style="display: flex; gap: 8px; margin-top: 12px;">
+                <input type="text" id="image-url-input" class="form-control" placeholder="أو أضف رابط صورة مباشرة (http...)">
+                <button type="button" class="btn btn-outline" onclick="addImageFromUrl()">إضافة رابط</button>
+              </div>
+
+              <!-- Preview & Reorder Images List -->
+              <div class="image-preview-list" id="image-preview-list">
+                <!-- Dynamically generated image items -->
+              </div>
+            </div>
+
+            <!-- Specs Editor -->
+            <div class="form-group full-width">
+              <label>المواصفات التقنية (Specifications JSON / Key-Value)</label>
+              <textarea id="edit-prod-specs" class="form-control" placeholder='{"Socket": "AM5", "Cores": "8", "TDP": "120W"}'></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeProductModal()">إلغاء</button>
+        <button type="button" class="btn btn-accent" onclick="previewCurrentEditProduct()">
+          <i class="fa-solid fa-eye"></i>
+          <span>معاينة (Preview)</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="saveProduct(event)">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>💾 Save Changes (حفظ التعديلات)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Customer Preview Modal (👁️ Preview) -->
+  <div class="modal-overlay" id="product-preview-modal">
+    <div class="modal-container" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fa-solid fa-eye"></i>
+          معاينة كيف سيبدو المنتج للزبون (Product Preview)
+        </h3>
+        <button class="modal-close" onclick="closePreviewModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" id="preview-modal-body">
+        <!-- Rendered live preview -->
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closePreviewModal()">إغلاق المعاينة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal (🗑️ Delete) -->
+  <div class="modal-overlay" id="delete-confirm-modal">
+    <div class="modal-container" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--danger);">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          تأكيد الحذف (Delete Product)
+        </h3>
+        <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" style="text-align: center; padding: 30px 20px;">
+        <i class="fa-solid fa-trash-can" style="font-size: 3rem; color: var(--danger); margin-bottom: 16px;"></i>
+        <h4 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 8px;">واش متأكد بغيتي تحذف هاد المنتج؟</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem;" id="delete-prod-title">سيتم حذف المنتج نهائياً من قاعدة البيانات والكتالوج والكارت.</p>
+      </div>
+
+      <div class="modal-footer" style="justify-content: center;">
+        <button class="btn btn-outline" onclick="closeDeleteModal()">إلغاء</button>
+        <button class="btn btn-danger" id="btn-confirm-delete" onclick="confirmDeleteProduct()">
+          <i class="fa-solid fa-trash"></i>
+          <span>نعم، إحذف المنتج نهائياً</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-overlay" id="admin-login-modal">
+    <div class="modal-container" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fa-solid fa-user-lock"></i>
+          تسجيل دخول لوحة الإدارة
+        </h3>
+        <button class="modal-close" onclick="closeAdminLoginModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form onsubmit="submitAdminLogin(event)">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>البريد الإلكتروني للآدمين (Admin Email)*</label>
+            <input type="email" id="login-email" class="form-control" required value="gaming.hub.ma@gmail.com">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label>كلمة السر (Password)*</label>
+            <input type="password" id="login-password" class="form-control" required value="admin123">
+          </div>
+
+          <div id="login-error-msg" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 12px; display: none;"></div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>دخول الإدارة (Login Dashboard)</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="modal-overlay" id="cart-drawer">
+    <div class="modal-container" style="max-width: 480px; margin-right: 0; margin-left: auto; height: 100vh; border-radius: 0;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fa-solid fa-cart-shopping"></i>
+          سلة المشتريات (Cart)
+        </h3>
+        <button class="modal-close" onclick="toggleCartDrawer()">&times;</button>
+      </div>
+
+      <div class="modal-body" id="cart-items-container">
+        <!-- Cart items populated via JS -->
+      </div>
+
+      <div class="modal-footer" style="flex-direction: column; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; width: 100%; font-weight: 800; font-size: 1.2rem;">
+          <span>المجموع الكلي:</span>
+          <span style="color: var(--primary);"><span id="cart-total-price">0</span> DH</span>
+        </div>
+
+        <button class="btn btn-success" style="width: 100%;" onclick="sendCartToWhatsApp()">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>إرسال الطلب عبر الواتساب (WhatsApp Order)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Choice Modal -->
+  <div class="modal-overlay" id="whatsapp-choice-modal">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+          <span id="wa-modal-title-text">اختر رقم الواتساب للطلب</span>
+        </h3>
+        <button class="modal-close" onclick="closeWaChoiceModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" style="text-align: center; padding: 24px;">
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;" id="wa-modal-desc-text">
+          يرجى اختيار الرقم المناسب لك لإرسال تفاصيل الطلب والتجميعة:
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <!-- Morocco WhatsApp -->
+          <button class="btn btn-success" style="padding: 14px; font-size: 1rem; font-weight: 800;" onclick="confirmWaOrder('212693889253')">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>🇲🇦 WhatsApp المغرب (+212 693-889253)</span>
+          </button>
+
+          <!-- Spain WhatsApp -->
+          <button class="btn btn-primary" style="padding: 14px; font-size: 1rem; font-weight: 800; background: linear-gradient(135deg, #10b981 0%, #059669 100%);" onclick="confirmWaOrder('34643744122')">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>🇪🇸 WhatsApp إسبانيا / الدولي (+34 643 744 122)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <div class="brand-logo" style="margin-bottom:16px;">
-          <span>GAMING <span class="highlight">HUB</span> MA</span>
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+          <img src="assets/logo.jpg" style="width: 42px; height: 42px; border-radius: 10px; border: 2px solid var(--primary);">
+          <h3>Gaming Hub MA</h3>
         </div>
-        <p style="color:var(--text-muted); font-size:0.9rem;" data-i18n="footer_text">
-          Morocco's premier destination for high-end gaming accessories, mechanical keyboards, mice, headsets and PC components.
+        <p style="font-size: 0.9rem; line-height: 1.6; color: var(--text-muted);">
+          المتجر المتخصص رقم 1 بالمغرب لتجميعات البيسي المخصصة، كروت الشاشة، المعالجات، وإكسسوارات الجيمنج الاحترافية.
         </p>
-        <div style="display:flex; gap:12px; margin-top:20px;">
-          <a href="https://www.instagram.com/gaming_hub.ma" target="_blank" class="action-icon-btn"><i class="fab fa-instagram"></i></a>
-          <a href="https://facebook.com/gaminghubma" target="_blank" class="action-icon-btn"><i class="fab fa-facebook"></i></a>
-          <a href="https://tiktok.com/@gaminghubma" target="_blank" class="action-icon-btn"><i class="fab fa-tiktok"></i></a>
-          <a href="https://youtube.com/@gaminghubma" target="_blank" class="action-icon-btn"><i class="fab fa-youtube"></i></a>
-          <a href="https://wa.me/34643744122" target="_blank" class="action-icon-btn" title="WhatsApp 1"><i class="fab fa-whatsapp"></i></a>
-        </div>
       </div>
 
-      <div class="footer-col">
-        <h4 data-i18n="quick_links">Quick Links</h4>
-        <ul>
-          <li><a href="/" onclick="event.preventDefault(); window.router.navigate('/')">Home</a></li>
-          <li><a href="/shop" onclick="event.preventDefault(); window.router.navigate('/shop')">Shop All Products</a></li>
-          <li><a href="/pc-builder" onclick="event.preventDefault(); window.router.navigate('/pc-builder')">PC Builder</a></li>
-          <li><a href="/bestsellers" onclick="event.preventDefault(); window.router.navigate('/bestsellers')">Best Sellers</a></li>
-          <li><a href="/offers" onclick="event.preventDefault(); window.router.navigate('/offers')">Special Offers</a></li>
+      <div>
+        <h4 class="footer-links-title" id="lbl-ft-nav">روابط سريعة</h4>
+        <ul class="footer-links-list">
+          <li><a href="#store-section">الرئيسية (Home)</a></li>
+          <li><a href="#store-section">جميع المنتجات (Catalog)</a></li>
+          <li><a href="javascript:void(0)" onclick="openPcBuilderModal()">مُجمّع البيسي الذكي (PC Builder)</a></li>
+          <li><a href="https://www.instagram.com/gaming_hub.ma" target="_blank">انستغرام الرسمية (Instagram)</a></li>
         </ul>
       </div>
 
-      <div class="footer-col">
-        <h4>Popular Categories</h4>
-        <ul>
-          <li><a href="/shop?category=gaming-mice" onclick="event.preventDefault(); window.router.navigate('/shop?category=gaming-mice')">Gaming Mice</a></li>
-          <li><a href="/shop?category=mechanical-keyboards" onclick="event.preventDefault(); window.router.navigate('/shop?category=mechanical-keyboards')">Mechanical Keyboards</a></li>
-          <li><a href="/shop?category=gaming-headsets" onclick="event.preventDefault(); window.router.navigate('/shop?category=gaming-headsets')">Gaming Headsets</a></li>
-          <li><a href="/shop?category=cpus" onclick="event.preventDefault(); window.router.navigate('/shop?category=cpus')">Processors (CPUs)</a></li>
-          <li><a href="/shop?category=graphics-cards" onclick="event.preventDefault(); window.router.navigate('/shop?category=graphics-cards')">Graphics Cards</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4 data-i18n="customer_service">Customer Service</h4>
-        <ul style="line-height:1.8;">
-          <li><i class="fab fa-whatsapp" style="color:var(--whatsapp-green);"></i> WhatsApp 1: <a href="https://wa.me/34643744122" target="_blank" style="color:#fff;">+34 643 744 122</a></li>
-          <li><i class="fab fa-whatsapp" style="color:var(--whatsapp-green);"></i> WhatsApp 2: <a href="https://wa.me/212693889253" target="_blank" style="color:#fff;">+212 693 889 253</a></li>
-          <li><i class="fas fa-truck" style="color:var(--primary-cyan);"></i> Delivery: 24h - 48h Morocco</li>
-          <li><i class="fas fa-money-bill-wave" style="color:#ffc107;"></i> Payment: Cash on Delivery</li>
-          <li><i class="fas fa-map-marker-alt" style="color:#ff0055;"></i> Location: Casablanca, Morocco</li>
+      <div>
+        <h4 class="footer-links-title" id="lbl-ft-contact">تواصل معنا مباشرة</h4>
+        <ul class="footer-links-list">
+          <li>
+            <a href="https://wa.me/212693889253" target="_blank">
+              <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> 🇲🇦 WhatsApp Morocco: +212 693-889253
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/34643744122" target="_blank">
+              <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> 🇪🇸 WhatsApp Spain: +34 643 744 122
+            </a>
+          </li>
+          <li>
+            <a href="mailto:gaming.hub.ma@gmail.com">
+              <i class="fa-solid fa-envelope" style="color: var(--primary);"></i> Email: gaming.hub.ma@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/gaming_hub.ma" target="_blank">
+              <i class="fa-brands fa-instagram" style="color: #e1306c;"></i> Instagram: @gaming_hub.ma
+            </a>
+          </li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span data-i18n="rights_reserved">© 2026 GAMING HUB MA. All rights reserved.</span>
-      <span>Moroccan Esports & Gaming Hardware Specialist</span>
+      &copy; 2026 Gaming Hub MA. All Rights Reserved. Morocco & Spain.
     </div>
   </footer>
 
-  <!-- Firebase & Application Scripts -->
-  <script type="module" src="./firebase.js"></script>
-  <script src="./admin.js"></script>
-  <script src="./app.js"></script>
+  <!-- JS Logic -->
+  <script type="module" src="./firebase.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
+  <script src="./admin.js?v=3"></script>
+
 </body>
 </html>
