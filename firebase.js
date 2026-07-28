@@ -15,14 +15,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAZ5L6fSi-t0mpkcOd0OSd6AW7bWuy5RFY",
-  authDomain: "gaminghub-6c871.firebaseapp.com",
-  databaseURL: "https://gaminghub-6c871-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "gaminghub-6c871",
-  storageBucket: "gaminghub-6c871.firebasestorage.app",
-  messagingSenderId: "68281284155",
-  appId: "1:68281284155:web:951bac8b1b5ae160060e1e",
-  measurementId: "G-GBKTEJMESK"
+  apiKey: "AIzaSyD8F2GfKOgecl5olQJ0RhlLGpQV6i1mSwg",
+  authDomain: "gaminghub-2fc53.firebaseapp.com",
+  databaseURL: "https://gaminghub-2fc53-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "gaminghub-2fc53",
+  storageBucket: "gaminghub-2fc53.firebasestorage.app",
+  messagingSenderId: "369113214708",
+  appId: "1:369113214708:web:605ee45195dc180a3af8a1",
+  measurementId: "G-0GZQSB1G82"
 };
 
 const app = initializeApp(firebaseConfig);

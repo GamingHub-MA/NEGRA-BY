@@ -94,9 +94,15 @@
           <span class="badge-count" id="cart-count">0</span>
         </button>
 
+        <!-- Customer Account Button -->
+        <button class="btn btn-outline" id="btn-customer-account" onclick="openCustomerModal()">
+          <i class="fa-solid fa-user"></i>
+          <span id="cust-btn-label">حسابي</span>
+        </button>
+
         <!-- Admin Login / Account Button -->
-        <button class="btn btn-outline" id="btn-admin-login" onclick="openAdminLoginModal()">
-          <i class="fa-solid fa-user-shield"></i>
+        <button class="btn btn-outline" id="btn-admin-login" onclick="openAdminLoginModal()" style="border-color: rgba(121, 40, 202, 0.4);">
+          <i class="fa-solid fa-user-shield" style="color: var(--accent);"></i>
           <span id="admin-btn-label">دخول الإدارة</span>
         </button>
       </div>
